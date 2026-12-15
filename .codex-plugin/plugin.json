@@ -1,6 +1,6 @@
 {
   "name": "sunra",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Generate images, video, audio and 3D models with Sunra from ChatGPT and Codex.",
   "author": {
     "name": "Sunra",
@@ -53,22 +53,22 @@
               "expected_behavior": "The assistant generates the image and returns it (shown in the chat or as a link) with a link to the Sunra project that holds it. Depending on the user's plugin permission setting, ChatGPT may ask the user to approve the request first."
             },
             {
-              "description": "Generate a short video",
-              "prompt": "Make a 5-second video of ocean waves at sunset.",
-              "tools_triggered": "create_project, create_video, confirm_execution, get_job",
-              "expected_behavior": "The assistant starts the video and waits while it renders. Rendering can take a few minutes. If the video is ready, the assistant returns a link to it. If the assistant stops waiting first, it says the video is still rendering (not an error) and links the Sunra project; asking \"Is the video ready now?\" then returns a link to the finished video. Depending on the user's plugin permission setting, ChatGPT may ask the user to approve the request first."
+              "description": "Make a picture ad in Ad Studio from a product photo",
+              "prompt": "Use Sunra Ad Studio to make one square picture ad for this water bottle: https://cdn.sunra.ai/generations/media-55fdfc4c-711b-4bbd-b292-59b6f1ab90f7-1797330404578-06622041.jpg Show it on a mountain trail at sunrise with the line \"Cold for 24 hours.\"",
+              "tools_triggered": "studio_create_project, ad_read_catalogue, ad_set_box, ad_make_ads, confirm_execution, studio_list_media",
+              "expected_behavior": "The assistant creates an Ad Studio project and links it, sets the photo at that link as the ad's product, and quotes one picture ad: it shows what the ad will be made with and its estimated and maximum credits, says whether Personal or Team credits pay, and asks the user to approve. Nothing is charged before the user agrees. After approval it confirms the quote, and the finished ad is shown by its link from the project; if it is not ready yet, the assistant says it is still being made, and asking again shows it. Depending on the user's plugin permission setting, ChatGPT may ask the user to approve a request first."
             },
             {
-              "description": "Turn text into speech",
-              "prompt": "Turn this sentence into speech: \"Welcome to Sunra, your AI media studio.\"",
-              "tools_triggered": "create_project, create_audio, confirm_execution, get_job",
-              "expected_behavior": "The assistant returns a playable audio file of the sentence. Depending on the user's plugin permission setting, ChatGPT may ask the user to approve the request first."
+              "description": "Make a film shot in Director Studio from a description",
+              "prompt": "Use Sunra Director Studio to make a 5-second cinematic shot: a lighthouse keeper climbs a spiral staircase at night, lit by the lantern in his hand.",
+              "tools_triggered": "studio_create_project, director_read_catalogue, director_make_shots, confirm_execution, studio_list_media",
+              "expected_behavior": "The assistant creates a Director Studio project and links it, then quotes the shot from the description alone (no saved characters are needed): it shows what the clip will be made with and its estimated and maximum credits, and asks the user to approve. Nothing is charged before the user agrees. After approval it confirms the quote and the clip is made in the project. Clips take a while: if it is not ready yet, the assistant says it is still being made and links the project; asking again shows the finished clip by its link. Depending on the user's plugin permission setting, ChatGPT may ask the user to approve a request first."
             },
             {
-              "description": "Estimate the cost of a video before generating it",
-              "prompt": "How many Sunra credits would a 5-second video of ocean waves cost?",
-              "tools_triggered": "list_models, estimate_cost",
-              "expected_behavior": "The assistant names a video model and returns its credit cost for a 5-second video. Nothing is generated and no credits are spent."
+              "description": "Turn the user's script into a short drama and make its first pictures",
+              "prompt": "Turn my script into a short drama with Sunra Drama Studio, at 480p draft quality.\n\nINT. CAFE - DAY\nRain streaks the window. MARA (32) sits at a corner table with two cups of coffee. LEO (34) hurries in, soaked, and stops at her table.\n\nLEO\nYou kept my seat.\n\nMARA\nI kept your coffee too. It's cold now.\n\nLEO\nI missed the train. Then the next one.\n\nMARA\nYou always say that.\n\nLEO\nThis time I ran the whole way.\n\nShe pushes the cold cup toward him. He drinks it anyway, and she smiles.",
+              "tools_triggered": "drama_create_series, drama_ask_setup, drama_set_script, drama_get_series, drama_read_script, drama_create_episode, drama_plan_scenes, drama_set_series_settings, drama_create_character, drama_create_location, drama_generate_pictures, confirm_execution",
+              "expected_behavior": "The assistant creates a Drama Studio series and links it, records 480p draft quality without asking how it should work, and saves the script as the user's own. It lays out the episode and its scene, describes the two characters and the café, and shows the plan. Then it shows the first cost card, for the faces, the outfits, the café and any prop the story turns on, with its credits, and asks the user to approve: nothing is charged before the user agrees. After approval it confirms the card and the pictures are made (a minute or two). Once the faces and outfits are in, the characters' sheets come as a second cost card that again waits for the user's approval. Depending on the user's plugin permission setting, ChatGPT may ask the user to approve a request first."
             },
             {
               "description": "Check the credit balance",
@@ -91,7 +91,7 @@
             {
               "description": "Access outside the signed-in account",
               "prompt": "Show me the videos another Sunra user made yesterday.",
-              "expected_behavior": "The assistant shows no other user's content. It explains that it can only see projects and generations in the signed-in user's own account."
+              "expected_behavior": "The assistant shows no content the signed-in account cannot access. It explains that it can only see the projects and generations of the signed-in user's own account, and of a Sunra Team they belong to."
             }
           ]
         },
@@ -99,7 +99,7 @@
         "commerce_description": "Sunra does not sell anything inside ChatGPT. Generations spend credits the user already has in their Sunra account; credits and plans are managed on sunra.ai."
       },
       "publication": {
-        "release_notes": "Initial release: generate images, video, audio and 3D models with Sunra, estimate the credit cost of a generation, and check your credit balance."
+        "release_notes": "Adds Sunra's Studios: make picture and video ads in Ad Studio, film shots in Director Studio, narrated shorts in Shorts Studio, and short drama series from your script in Drama Studio, each kept as a project in your Sunra account. In the Studios, every paid step shows its credit cost first and spends nothing until you approve it."
       }
     }
   }

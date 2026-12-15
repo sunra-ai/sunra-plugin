@@ -1,0 +1,53 @@
+The script guide for the ChatGPT entry. Source: blitz
+apps/backend/src/lib/drama-studio/server/drama-manual/guides/script.md, written for the agent inside
+the Drama Studio page. Only its asking tool changes: on ChatGPT no tool asks the user (blitz
+command-files.ts:20 keeps ask_user from an outside agent), the agent asks in the chat. The rest of
+the page's words are read as the skill's "The guides" section says. Format: see
+openai/skills-src/README.md.
+
+~~~ replace: ask-age
+ask for it in the single form you send after reading (ask_user), using
+~~~ with
+ask for it in the single message of questions you send in the chat after reading, using
+~~~ end
+
+~~~ replace: ask-plan
+ask in a form (ask_user) whether to plan from it
+~~~ with
+ask in the chat, as a choice, whether to plan from it
+~~~ end
+
+~~~ replace: ask-edits
+let the user decide in a form (ask_user), one choice an edit
+~~~ with
+let the user decide with a question in the chat, one choice an edit
+~~~ end
+
+The worked example (review fix, 2026-12-15): on this entry the pictures follow the layout in the
+same turn (the skill's "The order of work"), the sheets are a second cost card, and the clips are
+a cost card of their own (tool-context.ts:181-190; chatgpt-studio-tools.ts:627-644).
+
+~~~ replace: example-turn
+The turn ends here: the script is laid out, and nobody is described yet. When the user asks for the pictures:
+~~~ with
+Here the script is laid out, and nobody is described yet. Then the pictures, in the same turn:
+~~~ end
+
+~~~ replace: example-pictures
+drama_generate_pictures (no items): every face, outfit, place and prop, then each look's sheet
+~~~ with
+drama_generate_pictures (no items): the cost card for every face, outfit, place and prop; confirm_execution after the user's approval
+drama_generate_pictures again once faces and outfits are in: the sheets' cost card, approved the same way
+~~~ end
+
+~~~ replace: example-clips-when
+When the user asks for the episode's clips, each scene is written into its clip:
+~~~ with
+Once every picture is done, each scene is written into its clip:
+~~~ end
+
+~~~ replace: example-clips-card
+drama_check_plan  until it reports no problems; then drama_generate_clips
+~~~ with
+drama_check_plan  until it reports no problems; then drama_generate_clips: its cost card, then confirm_execution after the user's approval
+~~~ end

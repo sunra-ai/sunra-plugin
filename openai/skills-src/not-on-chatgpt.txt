@@ -1,0 +1,48 @@
+# Names that are tools somewhere, but not on Sunra's ChatGPT entry in production, so a skill must
+# never name them. scripts/build-openai-skills.mjs fails when a skill does, and when one of them is
+# put in non-tool-words.txt. One name per line; "#" starts a comment.
+
+# The full entry's command tools, and the two Drama Studio actions an outside agent never gets
+# (blitz origin/dev 78f1ba086, apps/backend/src/lib/drama-studio/server/command-files.ts:20).
+run_command
+get_command
+ask_user
+read_guide
+# The retired tool every entry still answers (protocol.ts:97-107), never listed.
+cancel_job
+
+# What only the Studio and Drama Studio web pages do: no tool on any entry
+# (app-studio-commands/actions.ts:482-493, drama-studio/server/catalogue.ts:13 on origin/dev).
+read_reference_ad
+caption_take
+join_clips
+read_product_page
+read_brand_site
+join_episode
+caption_episode
+time_voiceover
+review_clip
+review_join
+check_cut
+
+# Read tools of the Library: on the ChatGPT entry only with MCP_LIBRARY_TOOLS_ENABLED
+# (origin/main protocol.ts:307-310), which production does not list (tools/list, 2026-12-15).
+get_element
+list_assets
+list_elements
+list_folders
+list_library_documents
+read_folder
+read_library_document
+search_assets
+
+# The Library's write tools: the full entry only (origin/main library-tools.ts:230-411, :421).
+create_folder
+update_folder
+delete_folder
+restore_folder
+add_folder_items
+remove_folder_items
+delete_asset
+update_asset
+restore_asset

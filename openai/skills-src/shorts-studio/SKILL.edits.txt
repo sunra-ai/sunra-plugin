@@ -1,0 +1,37 @@
+Shorts Studio for the ChatGPT entry. Source: blitz apps/backend/src/lib/mcp/commands/shorts/instructions.md.
+The generator has already turned every action name into its tool name, so the texts below are
+written with tool names. Format: see openai/skills-src/README.md.
+
+How this works: there is no run_command or actions file on the ChatGPT entry; each action is a tool
+of its own (blitz chatgpt-studio-tools.ts: the shared tools take `studio`, :284-287; project_id as
+the action needs it, :288-298; the action's inputs in `args`, :299-311; request_id only on the
+tools that change something, :312).
+
+~~~ replace: how-this-works
+- You act through the `run_command` tool with `command: "shorts"`, an `action`, its `args`, and `project_id` for the actions that work on one project. `studio_create_project` and `studio_list_projects` take no `project_id`; `shorts_read_catalogue` takes it or not (given, it must be a project of this studio; the catalogue is the same); every other action needs it. Every action, its inputs and its answer are in this command's `actions` file: read it once with `get_command` and `{"command":"shorts","file":"actions"}`. Give an action only the inputs it lists.
+~~~ with
+- Each step is a tool of its own. The project tools every Studio shares take `studio: "shorts"`: `studio_create_project`, `studio_list_projects`, `studio_get_project`, `studio_rename_project` and `studio_list_media`. Shorts Studio's own are `shorts_set_box`, `shorts_read_catalogue`, `shorts_plan_short` and `shorts_make_short`. A tool that works on one project takes its `project_id`: `studio_create_project` and `studio_list_projects` take none, and `shorts_read_catalogue` takes it or not (given, it must be a project of this studio; the catalogue is the same). A tool's own inputs go in its `args`. Each tool's description and inputs say what it takes and what it answers: give a tool only the inputs it lists (a tool that lists no `request_id` takes none).
+~~~ end
+
+Workspaces: the source sentence stays. Production lists list_workspaces and select_workspace on
+the ChatGPT entry (CREATIVE_WORKSPACES_ENABLED is on: see openai/chatgpt-tools.txt).
+
+Only on the website: these actions are no tools on the ChatGPT entry at all (they are not in the
+action table the tools are made from: app-studio-commands/actions.ts:482-497,
+chatgpt-studio-tools.ts:341-357).
+
+~~~ replace: page-only
+There is no music. The actions `join_episode`, `caption_episode`, `time_voiceover` and `ask_user` are refused here with `action_not_available` and the link. Ask the user your questions yourself, in your own messages.
+~~~ with
+There is no music, and there are no tools for these here. Ask the user your questions yourself, in your own messages.
+~~~ end
+
+One confirm per plan (review fix, 2026-12-15): the general confirm_execution description says one
+confirm covers the whole batch, which is true of a create_image / create_video request, not of a
+Studio quote, where each line is a plan of its own.
+
+~~~ replace: confirm-each
+An episode of eight parts is eight confirms.
+~~~ with
+An episode of eight parts is eight confirms. The `confirm_execution` description says one confirm covers a whole batch: that is about one `create_image`, `create_video` or `create_audio` request. Here every `plan_id` needs its own confirm.
+~~~ end

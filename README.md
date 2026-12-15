@@ -28,6 +28,30 @@ agy plugin install https://github.com/sunra-ai/sunra-plugin
 
 The first command is for Gemini CLI, the second for the Antigravity CLI.
 
+## The OpenAI package (ChatGPT and Codex)
+
+The ZIP uploaded to OpenAI is built by `scripts/build-openai-zip.sh`. Its `.mcp.json` points at Sunra's ChatGPT entry (`https://mcp.sunra.ai/chatgpt`), and it carries skills written for that entry's tools. They live under `openai/`, not in a root `skills/` folder, so the other apps, which connect to the full server, do not load them:
+
+- `openai/skills/`: the skills, packed as `skills/` and declared only in the packed `.codex-plugin/plugin.json`. They are generated: do not edit them by hand.
+- `openai/skills-src/`: how each skill is made from its source text, with the replacements for ChatGPT (see `openai/skills-src/README.md`).
+- `openai/chatgpt-tools.txt`: the tools a skill may name.
+
+The skills are made from the instructions in Sunra's backend repository (blitz). After those change, fetch your blitz clone and make the skills again:
+
+```bash
+node scripts/build-openai-skills.mjs --blitz /path/to/blitz                  # reads origin/dev
+node scripts/build-openai-skills.mjs --blitz /path/to/blitz --ref origin/main
+node scripts/build-openai-skills.mjs --blitz /path/to/blitz --check          # compares, writes nothing
+```
+
+To build the ZIP (it runs the `--check` first and stops if `openai/skills/` is out of date):
+
+```bash
+SUNRA_BLITZ=/path/to/blitz bash scripts/build-openai-zip.sh
+```
+
+Set `SUNRA_BLITZ_REF=origin/main` when you build the ZIP to upload, so the skills match what is live.
+
 ## Requirements
 
 - A [Sunra](https://sunra.ai) account

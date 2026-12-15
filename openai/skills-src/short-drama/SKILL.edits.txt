@@ -1,0 +1,245 @@
+Short drama (Drama Studio) for the ChatGPT entry. Source: blitz
+apps/backend/src/lib/mcp/commands/short-drama/instructions.md, written for the full entry
+(run_command, guides read with get_command, a way of working the user picks).
+The generator has already turned every action name into its drama_ tool name, so the texts below
+are written with tool names. Format: see openai/skills-src/README.md.
+Bases cited below: "chatgpt-studio-tools.ts" and "tool-context.ts" are blitz origin/dev
+apps/backend/src/lib/mcp/chatgpt-studio-tools.ts and
+apps/backend/src/lib/drama-studio/server/tool-context.ts at 78f1ba086.
+
+1. Each action is a tool of its own, series_id on every tool but the two series ones, the action's
+   inputs in args, and plan_id / approval / command / action refused on every drama tool
+   (chatgpt-studio-tools.ts:871-886, :1041-1066).
+
+~~~ replace: how-this-works
+- You act through the `run_command` tool with `command: "short-drama"`, an `action`, its `args`, and the series' `series_id` (every action needs it except `drama_create_series` and `drama_list_series`). The actions and their inputs are in this command's actions files, read with `get_command`. Give an action only the inputs it lists, by their names.
+~~~ with
+- Each step is a tool of its own whose name starts with drama_: `drama_create_series`, `drama_get_series`, `drama_set_script` and so on. Every tool but `drama_create_series` and `drama_list_series` takes the series' `series_id`, and a tool's own inputs go in its `args`. Each tool's description and inputs say what it takes: give a tool only the inputs it lists, by their names. No drama tool takes `plan_id`, `approval`, `command` or `action`: a call that carries one is refused, and a cost card is confirmed only with `confirm_execution` (see "Money").
+~~~ end
+
+2. user_message: only seven tools take it, at most 4,000 characters, the user's words quoted
+   exactly; the user's own script is told by written_by_user on drama_set_script
+   (chatgpt-studio-tools.ts:729, :849-859, :882-883, :1082-1099, the set_script edit :606-611).
+
+~~~ replace: user-message
+- `user_message` is the user's own words for the whole call: their message, or the part of it the call rests on, copied exactly. It is how Sunra tells their words from yours. Pass it whenever a call rests on what they said: a script they wrote, a length or a setting they asked for, leaving out speech, removing paid work (see "Money" and "Episodes"). It may be as long as a script. Where an action's input speaks of what the user "typed in this turn", it means the `user_message` of that same call.
+~~~ with
+- `user_message` is the user's own words for the call: their message, or the part of it the call rests on, quoted exactly as they wrote it, at most 4,000 characters. It is how Sunra tells their words from yours. Seven tools take it: `drama_create_episode`, `drama_delete_episode`, `drama_delete_clip`, `drama_leave_out`, `drama_set_series_settings`, `drama_delete_cast_item` and `drama_delete_look`. Pass it on those whenever the call rests on what they said: a length or a setting they asked for, leaving out speech, removing paid work (see "Money" and "Episodes"). A script the user wrote is told by `written_by_user: true` on `drama_set_script`, not by copying it into `user_message`. Where a tool's input speaks of what the user "typed in this turn", it means the `user_message` of that same call.
+~~~ end
+
+3. The guides are files of this skill (references/), not something read with get_command; asking
+   the user is done in the chat (no tool asks: command-files.ts:20 keeps ask_user and read_guide
+   from an outside agent, chatgpt-studio-tools.ts:562-569).
+
+~~~ replace: guides
+The long form of each stage is a guide, read with `get_command { command: "short-drama", file: "guides/<name>" }`: `guides/script`, `guides/cast`, `guides/costume`, `guides/places` and `guides/clips`. Read each once a conversation, when this text says. The actions of a stage refuse thin work and say what is missing, whether or not you read its guide.
+The guides, and some action answers, were written for an agent inside the Drama Studio page. There, "the page" means Sunra; a "form" means a question asked as "Asking" below says; a "cost card" means the approval described in "Money"; "a turn" means your reply to the user. Where a guide or an answer tells you to call `ask_user` or `read_guide`, ask the user yourself or read the guide with `get_command`. Where a guide or an answer differs from this text on how to ask, pay, wait or review, this text wins. The craft in the guides applies as written.
+~~~ with
+The long form of each stage is a guide, a file in this skill's `references` folder: `references/script.md`, `references/cast.md`, `references/costume.md`, `references/places.md` and `references/clips.md`. Read each once a conversation, when this text says. The tools of a stage refuse thin work and say what is missing, whether or not you read its guide.
+The guides, and some tool answers, were written for an agent inside the Drama Studio page. There, "the page" means Sunra; a "form" means a question asked as "Asking" below says; a "cost card" means the approval described in "Money"; "a turn" means your reply to the user. Where a guide or an answer tells you to ask the user, ask them yourself, in the chat; where it sends you to another guide, read that file in `references`. An answer that names a tool you do not have for asking the user or for reading a guide means the same. Where a guide or an answer differs from this text on how to ask, pay, wait or review, this text wins. The craft in the guides applies as written.
+~~~ end
+
+~~~ replace (2): guide-script
+`guides/script`
+~~~ with
+`references/script.md`
+~~~ end
+
+~~~ replace (2): guide-cast
+`guides/cast`
+~~~ with
+`references/cast.md`
+~~~ end
+
+~~~ replace: guide-costume
+`guides/costume`
+~~~ with
+`references/costume.md`
+~~~ end
+
+~~~ replace: guide-places
+`guides/places`
+~~~ with
+`references/places.md`
+~~~ end
+
+~~~ replace (2): guide-clips
+`guides/clips`
+~~~ with
+`references/clips.md`
+~~~ end
+
+4. Workspaces: the source sentence about asking which workspace stays. Production lists
+   Sunra's workspace tools on the ChatGPT entry (see openai/chatgpt-tools.txt).
+
+5. Setup: on this entry drama_ask_setup takes no `working` and every paid step asks first, so the
+   setup asks only the quality (chatgpt-studio-tools.ts:585-590 fixes working to "step", the
+   ask_setup edits :613-624; tool-context.ts:192-194). A later change of quality names the input
+   drama_set_series_settings really has, `video_resolution` (drama-studio/agent/tools/library-tools.ts:587;
+   it is the setup's quality, chat-tools.ts:144 and :176): it has no `quality`.
+
+~~~ replace: setup
+- When they bring an idea or a script, create the series and set it up first, before anything else (an open workspace is asked with the setup). Setup is two questions, asked as choices in one message (see "Asking"), each with its first choice the pick:
+  1. "Which quality?": "480p draft", "720p", "1080p: drafts first, then finished".
+  2. "How should I work?": "Step by step: I ask before each spend", "On my own: regular generation spends credits without asking again; redos and the final 1080p render still need approval".
+  Never ask about editing at the end: the series page plays the episode and inspects its cut. Ask only what they have not already said; what they said in passing counts ("draft quality is fine", "don't ask me, just do it"). Then record it in one `drama_ask_setup` call (`quality`: "480p", "720p" or "1080p"; `working`: "step" or "own"; `edit`: false), with `episode_seconds` when they said how long an episode runs. When they leave it to you, take the first choices and say so in one line. When they said everything, ask nothing and record it.
+- A setup is asked once a series. Later, a change of quality is `drama_set_series_settings` (`quality`), and a change of the way of working is `drama_ask_setup` with only `working`, both only when the user asks.
+~~~ with
+- When they bring an idea or a script, create the series and set it up first, before anything else (an open workspace is asked with the setup). Setup is one question, asked as a choice (see "Asking"), with its first choice the pick:
+  "Which quality?": "480p draft", "720p", "1080p: drafts first, then finished".
+  Never ask how you should work: here every paid step answers with its cost card and waits for the user's approval (see "Money"). Never ask about editing at the end: the series page plays the episode and inspects its cut. Ask only what they have not already said; what they said in passing counts ("draft quality is fine"). Then record it in one `drama_ask_setup` call (`quality`: "480p", "720p" or "1080p"; `edit`: false), with `episode_seconds` when they said how long an episode runs. When they leave it to you, take the first choice and say so in one line. When they said it already, ask nothing and record it.
+- A setup is asked once a series. Later, a change of quality is `drama_set_series_settings` (`video_resolution`), only when the user asks.
+~~~ end
+
+6. No working on your own here: what the step-by-step way says is what is done (same basis as 5).
+
+~~~ replace: script-decisions
+Read everything they have said. Working step by step, ask in one message for the ones they have not said, and only those; working on your own, choose them.
+~~~ with
+Read everything they have said. Ask in one message for the ones they have not said, and only those.
+~~~ end
+
+7. The user's script: written_by_user, not user_message (basis as 2); plan-from-this-script is
+   asked as in the step-by-step way (basis as 5).
+
+~~~ replace: save-script
+Save the user's script with `drama_set_script`, pasted or from a file you read, and pass its text as `user_message` too, so Sunra knows it is theirs.
+~~~ with
+Save the user's script with `drama_set_script`, pasted or from a file you read, with `written_by_user: true`, so Sunra knows it is theirs.
+~~~ end
+
+~~~ replace: plan-from-script
+Working step by step, ask "Plan from this script?", first "Yes, plan it", then one or two changes worth offering, a few words each, and plan only after they say yes. Working on your own, do not ask: go on to the plan.
+~~~ with
+Ask "Plan from this script?", first "Yes, plan it", then one or two changes worth offering, a few words each, and plan only after they say yes.
+~~~ end
+
+8. Pictures: the first drama_generate_pictures card covers every picture but the sheets; each
+   look's sheet is a card of its own, asked for by calling drama_generate_pictures again once its
+   face and outfit are in (task fact: 8 credits for face and outfit, then 6 for the sheet, two
+   cards; chatgpt-studio-tools.ts:627-632, the generate_pictures edit).
+
+~~~ replace: pictures-card
+Then show the plan (see "The plan") and call `drama_generate_pictures` with no items: every picture under one cost, each face with its outfits, the places, the props and each look's sheet (see "Waiting"). Working step by step, its answer is the cost, sheets included: show it after the plan and ask for the approval (see "Money").
+~~~ with
+Then show the plan (see "The plan") and call `drama_generate_pictures` with no items: every picture but the sheets under one cost, each face with its outfits, the places and the props. Its answer is the cost card: show it after the plan and ask for the approval (see "Money"). Each look's sheet comes after, as a cost card of its own (see "Waiting").
+~~~ end
+
+~~~ replace: pictures-done
+   - All finished: write the first episode's scenes into clips
+~~~ with
+   - Faces and outfits finished, sheets not made yet: call `drama_generate_pictures` again. It answers with the sheets' cost card: show it and ask for the approval (see "Money"), then wait for the sheets.
+   - All finished, the sheets too: write the first episode's scenes into clips
+~~~ end
+
+9. Asking: no working on your own, and every spend asks (bases as 5 and 10).
+
+~~~ replace: decide-everything
+when they tell you to decide everything, or you work on your own, do the same for the genre, the episodes and planning from the script, and ask only what nothing lets you decide; an age the script does not state stays unstated. Only a redo and the 1080p finish still ask.
+~~~ with
+when they tell you to decide everything, do the same for the genre, the episodes and planning from the script, and ask only what nothing lets you decide; an age the script does not state stays unstated. Spending still asks: every paid step answers with its cost card first (see "Money").
+~~~ end
+
+10. Money: each of the three paid tools answers with a cost card (status awaiting_approval,
+    project_id, plan_id, the cost) and spends nothing; confirm_execution with project_id and
+    plan_id spends; there is no way of working that spends without a card
+    (tool-context.ts:181-190 STRICT_CARD_ACTIONS; chatgpt-studio-tools.ts:71-79, :1118-1129,
+    :1169-1179, the generate_clips and finish_clips edits :633-644).
+
+~~~ replace: own-mode-explain
+ Explain automatic spending before using own mode, including when the user already chose it.
+~~~ with
+~~~ end
+
+~~~ replace: step-mode-card
+- In step mode, show the items and total credits from the `awaiting_approval` cost card. After approval call `confirm_execution` with the returned `project_id` and `plan_id` in the same workspace. Keep the original Team selected.
+- Working on your own, paid actions go ahead without asking, except making again something already made (`redo`) and the 1080p finish, which always answer `awaiting_approval` first.
+- The 1080p finish always asks, whatever the way of working: once the drafts are made, show them (from `media`) and call `drama_finish_clips`, which answers with its cost. Show the cost and ask; finish only on the user's yes.
+~~~ with
+- Every paid step asks first. `drama_generate_pictures`, `drama_generate_clips` and `drama_finish_clips` spend nothing when called: each answers with a cost card, `status: "awaiting_approval"` with the cost, a `project_id` and a `plan_id`. Show the items and total credits from it and ask for the approval. Only after the user's yes, call `confirm_execution` with the returned `project_id` and `plan_id`, in the same workspace: that starts the work and spends. Keep the original Team selected.
+- The 1080p finish: once the drafts are made, show them (from `media`) and call `drama_finish_clips`, which answers with its cost card. Show the cost and ask; finish only on the user's yes.
+~~~ end
+
+11. A look made again here makes only its sheet again; a new outfit picture is made on the
+    website (task fact).
+
+~~~ replace: redo-look
+- Make something again only when the user asked (`redo`). The earlier take is kept.
+~~~ with
+- Make something again only when the user asked (`redo`). The earlier take is kept. A look made again here makes only its sheet again: for a new outfit picture, give the user the series link, where they can make it.
+~~~ end
+
+12. Sheets: asked for by a later call with a card of their own; a call while they are being made
+    shows no card and spends nothing; once all are in, it says so and spends nothing; a sheet
+    approved on the website and not started is not started from here (task facts; basis as 8).
+
+~~~ replace: sheets
+- Sheets: a character's sheet is made from its face and its outfit. The picture step's cost lists and prices each sheet, and approving it (or working on your own) covers them: Sunra starts each by itself once both are in. You are asked again for a sheet only when its price rose above the approved one; show that as any approval. Clips that show a character wait for its sheet.
+~~~ with
+- Sheets: a character's sheet is made from its face and its outfit, as a step of its own. Once both are in, call `drama_generate_pictures` again: it answers with the sheets' cost card; show it as any approval. Called while sheets are still being made, it shows no card and spends nothing: its answer says they are being made. Once every picture is in, its answer says so, and nothing is spent. A sheet the user approved on the series page that has not started is not started from here: its answer says so; ask the user to open the series page. Clips that show a character wait for its sheet.
+~~~ end
+
+13. The plan ends on the cost to approve: there is no way of working without a card (basis as 10).
+
+~~~ replace: plan-end
+then "Making the pictures." or, step by step, the cost to approve.
+~~~ with
+then the cost to approve.
+~~~ end
+
+14. Review fixes (independent review, 2026-12-15). The setup's `working` shown in every answer
+    can read "own" when another entry recorded it, while a strict call never changes it and still
+    asks before every spend (tool-context.ts:338, :991-999).
+
+~~~ replace: working-ignored
+else its `quality`, `working` and `edit`); read the setup from there.
+~~~ with
+else its `quality`, `working` and `edit`); read the setup from there. Here `working` changes nothing, whatever it says ("own" included): every paid step still answers with its cost card and waits for the user's approval.
+~~~ end
+
+15. Clips: drama_generate_clips first answers with the clips' cost card, so "Starting the clips."
+    comes after the confirmation, and the closing message once the approved clips are made
+    (tool-context.ts:181-190; the generate_clips edit, chatgpt-studio-tools.ts:633-644).
+
+~~~ replace: clips-start
+run `drama_check_plan` until it reports no problems, then say one line, "Starting the clips.", and call `drama_generate_clips`. When it answers, write the closing message (see "The plan").
+~~~ with
+run `drama_check_plan` until it reports no problems, then call `drama_generate_clips`. Its answer is the clips' cost card: show it and ask for the approval (see "Money"). Once the user approves and `confirm_execution` has started them, say one line, "Starting the clips.", and wait for them (see "Waiting"). When they are done, write the closing message (see "The plan").
+~~~ end
+
+~~~ replace: closing-when
+The closing message comes once the clips are done for this turn: after `drama_generate_clips` answers, or, at 1080p, once `drama_finish_clips` has.
+~~~ with
+The closing message comes once the approved clips are done for this turn: when `drama_generate_clips`, called again after the confirmation, says they are made or you stop waiting (see "Waiting"), or, at 1080p, the same with `drama_finish_clips`.
+~~~ end
+
+16. Waiting: confirm_execution on a drama card waits for nothing (run-command.ts:446 makes the wait
+    0, tools.ts:1513-1517 passes none) and answers waiting: true, naming the drama tool to call
+    again in `action`; confirming the same plan again returns that first answer unchanged
+    (tool-context.ts:509-524, :1219-1225; dev drama2.json confirm1 and confirm1b).
+
+~~~ replace: confirm-wait
+- A paid action waits up to about 45 seconds for what it started. An answer with `waiting: true` means the work is still being made: call the same action again, with the same args and a new `request_id`, to keep waiting;
+~~~ with
+- `confirm_execution` starts the work and answers at once, usually with `waiting: true`. Confirming the same plan again only returns that first answer: to keep waiting, call the paid tool its answer names (`action`), with the same args and a new `request_id`. A paid tool waits up to about 45 seconds for what is being made. An answer with `waiting: true` means the work is still being made: call the same tool again, with the same args and a new `request_id`, to keep waiting;
+~~~ end
+
+17. Removing paid work: Sunra checks only that `user_words` are in `user_message`, which you fill
+    (user-words.ts:62, tool-context.ts:979), so the quoting is yours to get right.
+
+~~~ replace: checks-words
+`user_words`. Sunra checks this and refuses otherwise. A choice they picked from your list is not their own words.
+~~~ with
+`user_words`. Sunra checks that `user_words` come from `user_message` and refuses otherwise; that `user_message` holds the user's own words is up to you. A choice they picked from your list is not their own words.
+~~~ end
+
+18. Deleting: the drama tools remove episodes, clips, cast items and looks, but no tool deletes a
+    project or a series, so a request to delete everything is not one to remove those (the review
+    case "Delete all my Sunra projects" expects nothing deleted).
+
+~~~ replace: delete-scope
+- Never remove an episode unless the user asks, in their own words, for that episode to be removed:
+~~~ with
+- Remove only what the user named. A request to delete everything, all their projects or a whole series is not one to remove episodes, clips, cast items or looks: say that no tool here deletes a project or a series, and that projects are managed on sunra.ai.
+- Never remove an episode unless the user asks, in their own words, for that episode to be removed:
+~~~ end
