@@ -57,38 +57,44 @@ const SNAKE_WORD = /(?<![A-Za-z0-9_])[a-z]+(?:_[a-z]+)+(?![A-Za-z0-9_])/g;
 const NAME = /(?<![A-Za-z0-9_])[a-z][a-z0-9]*(?:_[a-z0-9]+)+(?![A-Za-z0-9_])/g;
 
 const rel = (file) => path.relative(ROOT, file);
+/** The characters a path or ref may have: what SOURCE.md writes into its code spans stays plain. */
+const PLAIN_PATH = /^[A-Za-z0-9._\/-]+$/;
 
 function stop(lines) {
   for (const line of [].concat(lines)) console.error(line);
   process.exit(1);
 }
 
-const USAGE = `Usage: node scripts/build-openai-skills.mjs --blitz <path to a blitz clone> [--ref <ref>] [--check]
+const USAGE = `Usage: node scripts/build-openai-skills.mjs --blitz <path to a blitz clone> [--ref <ref>] [--check [--dir <folder>]]
 
   --blitz  a local clone of Sunra's backend repository (blitz); it is only read
   --ref    the commit to read the sources from (default origin/dev; fetch first to read the latest)
-  --check  compare openai/skills/ with what --ref makes, and write nothing`;
+  --check  compare openai/skills/ with what --ref makes, and write nothing
+  --dir    with --check: compare this folder instead of openai/skills/ (the ZIP build checks the copy it packs)`;
 
 function parseArgs(argv) {
-  const options = { blitz: undefined, ref: 'origin/dev', check: false };
+  const options = { blitz: undefined, ref: 'origin/dev', check: false, dir: undefined };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') {
       console.log(USAGE);
       process.exit(0);
     } else if (arg === '--check') options.check = true;
-    else if (arg === '--blitz' || arg === '--ref') {
+    else if (arg === '--blitz' || arg === '--ref' || arg === '--dir') {
       const value = argv[i + 1];
       if (value === undefined || value.startsWith('--')) stop([`${arg} needs a value.`, USAGE]);
       options[arg.slice(2)] = value;
       i += 1;
-    } else if (/^--(blitz|ref)=/.test(arg)) {
+    } else if (/^--(blitz|ref|dir)=/.test(arg)) {
       const [key, ...value] = arg.slice(2).split('=');
       options[key] = value.join('=');
     } else stop([`Unknown argument: ${arg}`, USAGE]);
   }
   if (!options.blitz) stop(['--blitz is required.', USAGE]);
   if (!options.ref) stop(['--ref is empty.', USAGE]);
+  // The ref is written into SOURCE.md: plain ref characters only.
+  if (!PLAIN_PATH.test(options.ref)) stop([`--ref ${options.ref}: use a branch, tag or commit name (letters, digits, . _ / -).`, USAGE]);
+  if (options.dir !== undefined && (!options.check || !options.dir)) stop(['--dir goes with --check, and needs a folder.', USAGE]);
   return options;
 }
 
@@ -258,6 +264,7 @@ function readManifest() {
     const safe = (value) =>
       typeof value === 'string' &&
       value.length > 0 &&
+      PLAIN_PATH.test(value) &&
       !path.isAbsolute(value) &&
       path.posix.normalize(value) === value &&
       !value.startsWith('..');
@@ -530,6 +537,32 @@ function writeAll(dir, files) {
   }
 }
 
+/**
+ * Writes the files into a new folder next to `dir`, then swaps it in: a failed or stopped write
+ * leaves the old folder as it was.
+ */
+function replaceDir(dir, files) {
+  const fresh = `${dir}.new-${process.pid}`;
+  const old = `${dir}.old-${process.pid}`;
+  fs.rmSync(fresh, { recursive: true, force: true });
+  try {
+    writeAll(fresh, files);
+  } catch (error) {
+    fs.rmSync(fresh, { recursive: true, force: true });
+    throw error;
+  }
+  const had = fs.existsSync(dir);
+  if (had) fs.renameSync(dir, old);
+  try {
+    fs.renameSync(fresh, dir);
+  } catch (error) {
+    if (had) fs.renameSync(old, dir);
+    fs.rmSync(fresh, { recursive: true, force: true });
+    throw error;
+  }
+  if (had) fs.rmSync(old, { recursive: true, force: true });
+}
+
 function listFiles(dir, base = dir) {
   if (!fs.existsSync(dir)) return [];
   return fs
@@ -550,26 +583,28 @@ function firstDifference(left, right) {
 
 function check(options, result) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'sunra-openai-skills-'));
+  const dir = options.dir ? path.resolve(options.dir) : OUT;
+  const label = options.dir ? options.dir.replace(/\/+$/, '') : 'openai/skills';
   const differences = [];
   let movedOnly = false;
   try {
     const fresh = path.join(temp, 'skills');
     writeAll(fresh, result.files);
     const want = listFiles(fresh);
-    const have = listFiles(OUT);
+    const have = listFiles(dir);
     for (const one of want.filter((file) => !have.includes(file)))
-      differences.push(`openai/skills/${one}: missing.`);
+      differences.push(`${label}/${one}: missing.`);
     for (const one of have.filter((file) => !want.includes(file)))
-      differences.push(`openai/skills/${one}: not made from the source (left over?).`);
+      differences.push(`${label}/${one}: not made from the source (left over?).`);
     for (const one of want.filter((file) => have.includes(file))) {
       const expected = fs.readFileSync(path.join(fresh, one), 'utf8');
-      const actual = fs.readFileSync(path.join(OUT, one), 'utf8');
+      const actual = fs.readFileSync(path.join(dir, one), 'utf8');
       if (expected === actual) continue;
       if (one === SOURCE_NOTE && expected.replace(PROVENANCE, '') === actual.replace(PROVENANCE, '')) {
         movedOnly = true;
         continue;
       }
-      differences.push(`openai/skills/${one}: differs from what ${options.ref} makes, first at line ${firstDifference(actual, expected)}.`);
+      differences.push(`${label}/${one}: differs from what ${options.ref} makes, first at line ${firstDifference(actual, expected)}.`);
     }
   } finally {
     // stop() exits the process at once, so the temporary copy goes before it.
@@ -577,11 +612,11 @@ function check(options, result) {
   }
   if (differences.length)
     stop([
-      `openai/skills/ is not what ${options.ref} (${result.commit.slice(0, 12)}) makes:`,
+      `${label}/ is not what ${options.ref} (${result.commit.slice(0, 12)}) makes:`,
       ...differences,
       `Make it again: node scripts/build-openai-skills.mjs --blitz ${options.blitz} --ref ${options.ref}`,
     ]);
-  console.log(`openai/skills/ is what ${options.ref} (${result.commit.slice(0, 12)}) makes.`);
+  console.log(`${label}/ is what ${options.ref} (${result.commit.slice(0, 12)}) makes.`);
   if (movedOnly) console.log(`Note: ${SOURCE_NOTE} records another ref or commit; the source files are the same.`);
 }
 
@@ -589,6 +624,6 @@ const options = parseArgs(process.argv.slice(2));
 const result = build(options);
 if (options.check) check(options, result);
 else {
-  writeAll(OUT, result.files);
+  replaceDir(OUT, result.files);
   console.log(`Wrote ${result.files.length} files to openai/skills/ from ${options.ref} (${result.commit.slice(0, 12)}).`);
 }

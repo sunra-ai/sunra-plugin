@@ -59,6 +59,10 @@ select_workspace
 upload_workspace_asset
 write_workspace_canvas
 
+# The ZIP build refuses a blitz ref that does not contain this commit, which adds the Studio and
+# Drama tools below to the ChatGPT entry (scripts/build-openai-zip.sh reads the line):
+# requires-blitz-commit: 78f1ba086096aa214a0aafab096d1ed2ca350bec
+
 # Studio tools (15): Ad, Director and Shorts Studio. Source: blitz origin/dev
 #   78f1ba086096aa214a0aafab096d1ed2ca350bec (not on origin/main yet),
 #   apps/backend/src/lib/mcp/chatgpt-studio-tools.ts:90-107 (names: the five shared actions

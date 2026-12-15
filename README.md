@@ -44,13 +44,13 @@ node scripts/build-openai-skills.mjs --blitz /path/to/blitz --ref origin/main
 node scripts/build-openai-skills.mjs --blitz /path/to/blitz --check          # compares, writes nothing
 ```
 
-To build the ZIP (it runs the `--check` first and stops if `openai/skills/` is out of date):
+To build the ZIP:
 
 ```bash
 SUNRA_BLITZ=/path/to/blitz bash scripts/build-openai-zip.sh
 ```
 
-Set `SUNRA_BLITZ_REF=origin/main` when you build the ZIP to upload, so the skills match what is live.
+It checks the skills it packs against `origin/main`, what production runs, and stops when that ref does not contain the blitz commit that adds the Studio and Drama tools (`requires-blitz-commit` in `openai/chatgpt-tools.txt`). For a test build before then, set `SUNRA_BLITZ_REF=origin/dev`; do not upload that ZIP. Upload only once production's ChatGPT entry lists those tools.
 
 ## Requirements
 
