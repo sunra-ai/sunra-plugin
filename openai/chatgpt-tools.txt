@@ -1,0 +1,138 @@
+# The tools a skill in openai/skills may name: the tool list of Sunra's ChatGPT entry
+# (https://mcp.sunra.ai/chatgpt). scripts/build-openai-skills.mjs fails when a skill names any
+# other tool, and reads the Studio and Drama action names from the prefixed names below.
+# One name per line; "#" starts a comment.
+
+# General tools (21): what the ChatGPT entry lists on the production branch whatever the server's
+# switches are. Source: blitz origin/main 6cee70e14762bf3999e5ad3759cf7a00b937c137,
+#   apps/backend/src/lib/mcp/protocol.ts:120-122 (CHATGPT_TOOLS = chatgptTools(MCP_TOOLS, ...))
+#   and :286-310 (the list a ChatGPT connection gets), profiles.ts:755-768 (chatgptTools keeps
+#   every tool of MCP_TOOLS), names from tools.ts:342-1292 (MCP_TOOLS) and capabilities.ts:37-38.
+# The Library tools (protocol.ts:307-310, MCP_LIBRARY_TOOLS_ENABLED) are not on production:
+# see openai/skills-src/not-on-chatgpt.txt.
+get_capabilities
+segment_media
+create_project
+list_projects
+create_model3d
+create_image
+create_audio
+create_video
+list_models
+list_voices
+get_model_schema
+get_job
+get_upload_url
+confirm_execution
+wait_for_nodes
+inspect_node
+show_results
+describe_image
+get_account
+get_balance
+estimate_cost
+
+# Workspace tools (21): listed after the general tools when CREATIVE_WORKSPACES_ENABLED is "true"
+# or the connection has a workspace selected (origin/main protocol.ts:292-305, the same for
+# the ChatGPT entry). Production has the switch on: on 2026-12-15 its tools/list for a
+# connection with no workspace selected (list_workspaces: selectedWorkspaceId null) had
+# these 21. The project and execution ones sit behind two more switches (:299-304), on too.
+acquire_workspace_edit_lease
+create_workspace_canvas
+generate_workspace_node
+get_workspace_generation
+get_workspace_generation_by_operation
+get_workspace_upload_publication
+list_workspace_assets
+list_workspace_canvases
+list_workspace_folders
+list_workspaces
+publish_workspace_upload
+quote_workspace_generation
+read_workspace_asset
+read_workspace_canvas
+read_workspace_folder
+release_workspace_edit_lease
+renew_workspace_edit_lease
+search_workspace_assets
+select_workspace
+upload_workspace_asset
+write_workspace_canvas
+
+# The ZIP build refuses a blitz ref that does not contain this commit, which adds the Studio and
+# Drama tools below to the ChatGPT entry (scripts/build-openai-zip.sh reads the line):
+# requires-blitz-commit: 78f1ba086096aa214a0aafab096d1ed2ca350bec
+
+# Studio tools (15): Ad, Director and Shorts Studio. Source: blitz origin/dev
+#   78f1ba086096aa214a0aafab096d1ed2ca350bec (not on origin/main yet),
+#   apps/backend/src/lib/mcp/chatgpt-studio-tools.ts:90-107 (names: the five shared actions
+#   with "studio_", the rest with the Studio's own command) and :125-141 (one tool per marked
+#   action), as the dev deployment of that commit listed them on 2026-12-15.
+studio_create_project
+studio_get_project
+studio_list_media
+studio_list_projects
+studio_rename_project
+ad_make_ads
+ad_read_catalogue
+ad_set_box
+director_make_shots
+director_read_catalogue
+director_set_box
+shorts_make_short
+shorts_plan_short
+shorts_read_catalogue
+shorts_set_box
+
+# Drama tools (48): short drama (Drama Studio). Source: the same commit,
+#   apps/backend/src/lib/mcp/chatgpt-studio-tools.ts:725 and :868-905 (each action of the
+#   short-drama command as "drama_<action>", without ask_user and read_guide), :655-707 (the
+#   marked actions), as the dev deployment of that commit listed them on 2026-12-15.
+drama_add_look
+drama_add_state
+drama_ask_setup
+drama_check_plan
+drama_create_character
+drama_create_clip
+drama_create_episode
+drama_create_location
+drama_create_prop
+drama_create_series
+drama_delete_cast_item
+drama_delete_clip
+drama_delete_episode
+drama_delete_look
+drama_duplicate_clip
+drama_edit_script
+drama_estimate_cost
+drama_finish_clips
+drama_generate_clips
+drama_generate_pictures
+drama_get_cast_item
+drama_get_clip
+drama_get_episode
+drama_get_series
+drama_leave_out
+drama_list_media
+drama_list_series
+drama_move_clip
+drama_pick_picture
+drama_pick_take
+drama_plan_scenes
+drama_read_script
+drama_remove_state
+drama_restore_lines
+drama_set_clip_cast
+drama_set_clip_look
+drama_set_episode_cast
+drama_set_episode_look
+drama_set_script
+drama_set_series_settings
+drama_set_subtitles
+drama_set_trim
+drama_update_cast_item
+drama_update_clip
+drama_update_episode
+drama_update_look
+drama_update_series
+drama_update_state

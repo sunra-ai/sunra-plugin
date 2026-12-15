@@ -1,0 +1,85 @@
+# snake_case words a skill may carry that are not tools: input and answer fields, values and
+# refusal codes of the Studio and Drama tools, as the source texts use them. A name that is not a
+# ChatGPT tool (openai/chatgpt-tools.txt) and not listed here stops scripts/build-openai-skills.mjs,
+# so a new name in the sources is looked at before it reaches a skill. Never list a tool, an action
+# name or a name of openai/skills-src/not-on-chatgpt.txt here: the script refuses it.
+# One name per line; "#" starts a comment.
+
+# Inputs and answer fields.
+age_quote
+age_source
+avatar_scenes
+billing_scope
+element_id
+ends_here
+ends_on
+episode_seconds
+estimated_credits
+expires_at
+facial_hair
+film_look
+hair_colour
+hair_length
+hair_styling
+hair_texture
+held_back
+image_model
+image_models
+image_url
+left_out
+making_it_will_take
+max_reference_images
+maximum_credits
+needs_face
+no_picture
+opens_on
+parts_awaiting_approval
+parts_missing
+plan_id
+project_id
+ready_takes
+redo_of
+remake_scenes
+request_id
+scene_takes
+script_lines
+series_id
+shot_id
+still_making
+time_of_day
+user_message
+user_words
+video_model
+video_models
+video_resolution
+written_by_user
+
+# Values: statuses and a character's part.
+already_made
+awaiting_approval
+nothing_to_make
+pure_heart
+
+# Refusal and answer codes.
+action_not_available
+agent_plans_full
+command_key_conflict
+guest_read_only
+invalid_args
+line_refused
+not_available_yet
+plan_refused
+prices_unavailable
+project_changed
+project_not_found
+project_required
+project_unreadable
+series_changed
+series_not_found
+series_required
+setup_required
+too_busy
+unknown_action
+workspace_not_found
+workspace_project_being_edited
+workspace_projects_not_enabled

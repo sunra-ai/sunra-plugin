@@ -1,0 +1,37 @@
+The clips guide for the ChatGPT entry. Source: blitz
+apps/backend/src/lib/drama-studio/server/drama-manual/guides/clips.md. Two things change:
+- asking: on ChatGPT no tool asks the user (blitz command-files.ts:20), the agent asks in the chat;
+- reviewing a take and checking the cut are done only on the series page: review_clip, review_join
+  and check_cut are page-only tools (blitz origin/dev drama-studio/server/catalogue.ts:13), so the
+  agent gives the user the episode's link (task fact).
+Format: see openai/skills-src/README.md.
+
+~~~ replace: review-frames
+No clip can be watched before it is paid for, and review_clip gives a take as still frames with no sound, so get the prompt right before sending it.
+~~~ with
+No clip can be watched before it is paid for, so get the prompt right before sending it.
+~~~ end
+
+~~~ replace: ask-narrator
+ask the user in a form (ask_user) whose narration it is
+~~~ with
+ask the user in the chat whose narration it is
+~~~ end
+
+~~~ replace: cut-check
+- check_cut compares each take with its request:
+~~~ with
+- The series page's cut check compares each take with its request:
+~~~ end
+
+~~~ replace: review-takes
+- Review takes (review_clip) at the end when the series is set to be edited then, and otherwise only at the user's request. Drop a take that came back wrong; you may offer a remake, as a choice in a form (ask_user), but never start one on your own.
+~~~ with
+- Takes are reviewed on the series page: give the user the episode's link at the end when the series is set to be edited then, and otherwise only at the user's request. Drop a take that came back wrong; you may offer a remake, as a choice in the chat, but never start one on your own.
+~~~ end
+
+~~~ replace: ask-remake
+offer a remake in a form (ask_user);
+~~~ with
+offer a remake as a choice in the chat;
+~~~ end

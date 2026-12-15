@@ -1,0 +1,54 @@
+The cast guide for the ChatGPT entry. Source: blitz
+apps/backend/src/lib/drama-studio/server/drama-manual/guides/cast.md. Only its guide tool changes:
+on ChatGPT the other guides are files of the skill (references/), read directly (blitz
+command-files.ts:20 keeps read_guide from an outside agent). Format: see openai/skills-src/README.md.
+
+~~~ replace: read-guides
+see the costume guide; for places and their light, see the places guide (read_guide).
+~~~ with
+see the costume guide (`references/costume.md`); for places and their light, see the places guide (`references/places.md`).
+~~~ end
+
+The sheets: on this entry a look's sheet is not started by itself under the first card. Once its
+face and outfit are in, drama_generate_pictures is called again and answers with the sheets' own
+cost card, which waits for the user's approval like any other (blitz origin/dev
+chatgpt-studio-tools.ts:627-632, the generate_pictures text edit; tool-context.ts:181-190). The
+skill's SKILL.md says the same in "The order of work" and "Waiting".
+
+~~~ replace: one-card
+drama_generate_pictures makes them all in one call and one cost card: every face and every look's outfit start together, with the places and props, and the page starts each look's sheet by itself once its face and its outfit have both landed. Only a sheet waits, for its own face and outfit; the looks of one person never wait for each other.
+~~~ with
+drama_generate_pictures makes the faces and outfits in one call and one cost card: every face and every look's outfit start together, with the places and props. Each look's sheet comes after, as a cost card of its own: once its face and its outfit have both landed, call drama_generate_pictures again, and it answers with the sheets' cost to approve. Only a sheet waits, for its own face and outfit; the looks of one person never wait for each other.
+~~~ end
+
+~~~ replace: one-card-yes
+The one cost card is their yes for all of it: never ask in words whether a face or a sheet is right; change one only when they ask.
+~~~ with
+The cost cards are their yes: never ask in words whether a face or a sheet is right; change one only when they ask.
+~~~ end
+
+Review fixes (independent review, 2026-12-15):
+- The scenes add each person, place and prop by name (drama_plan_scenes), so the guide is opened
+  before they are described, not before they exist.
+- "The cost cards are their yes" read the card itself as the approval; it is the user's approval.
+- The series looks are cinematic, k-drama and anime (drama-studio/agent/harness/rules.json);
+  set_series_settings refuses any other (library-tools.ts:615-621), so of the drawn looks only
+  anime can be set.
+
+~~~ replace: open-when
+and before any character, location or prop exists.
+~~~ with
+and before any character, location or prop is described (the scenes have already added each by name).
+~~~ end
+
+~~~ replace: yes-is-approval
+The cost cards are their yes: never ask
+~~~ with
+Their approval of each cost card is their yes: never ask
+~~~ end
+
+~~~ replace: drawn-looks
+(drama_set_series_settings, look: anime, painted-2-5d, classic-2d, painterly-2d, classic-3d, cgi, noir-3d, painterly-3d, furry)
+~~~ with
+(drama_set_series_settings, look: anime)
+~~~ end

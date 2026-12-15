@@ -1,0 +1,3 @@
+The costume guide for the ChatGPT entry. Source: blitz
+apps/backend/src/lib/drama-studio/server/drama-manual/guides/costume.md. Nothing to change beside
+the tool names the generator turns into drama_ tools. Format: see openai/skills-src/README.md.
