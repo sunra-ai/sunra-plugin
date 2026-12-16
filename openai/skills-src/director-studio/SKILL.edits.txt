@@ -35,3 +35,12 @@ A shot of three outputs is three confirms.
 ~~~ with
 A shot of three outputs is three confirms. The `confirm_execution` description says one confirm covers a whole batch: that is about one `create_image`, `create_video` or `create_audio` request. Here every `plan_id` needs its own confirm.
 ~~~ end
+
+No slash commands here (SUNRA-5254, 2026-12-16): the source lets the full entry's slash command
+(/director) start this command too. ChatGPT has no slash commands, so here only naming the Studio counts.
+
+~~~ replace: named-only
+Use it only when the user has named Director Studio (in any language) in this conversation or started this command themselves (/director).
+~~~ with
+Use it only when the user has named Director Studio (in any language) in this conversation.
+~~~ end

@@ -3,7 +3,7 @@
     {
       "out": "ad-studio/SKILL.md",
       "name": "ad-studio",
-      "description": "Make picture or video ads for the user's product, brand or offer in Sunra Ad Studio, kept together in an Ad Studio project with the product's pictures in every ad. Use when the user asks for an ad or a batch of ads. Not for a single picture or clip with no project.",
+      "description": "Make picture or video ads for the user's product, brand or offer in Sunra Ad Studio, kept together in an Ad Studio project with the product's pictures in every ad. Use it only when the user has named Ad Studio (in any language) in this conversation. When they ask for an ad, a picture or a clip without naming Ad Studio, do not use this skill; make it with create_image or create_video.",
       "source": "apps/backend/src/lib/mcp/commands/ad/instructions.md",
       "words": "studio:ad",
       "edits": "ad-studio/SKILL.edits.txt"
@@ -11,7 +11,7 @@
     {
       "out": "director-studio/SKILL.md",
       "name": "director-studio",
-      "description": "Make film shots (video clips or stills) from a description in Sunra Director Studio, kept together in a Director Studio project, with the user's saved characters, locations and props as references when they have them. Use when the user wants shots for a film or a scene. Not for a single picture or clip with no project.",
+      "description": "Make film shots (video clips or stills) from a description in Sunra Director Studio, kept together in a Director Studio project, with the user's saved characters, locations and props as references when they have them. Use it only when the user has named Director Studio (in any language) in this conversation. When they ask for a shot, a picture or a clip without naming Director Studio, do not use this skill; make it with create_image or create_video.",
       "source": "apps/backend/src/lib/mcp/commands/director/instructions.md",
       "words": "studio:director",
       "edits": "director-studio/SKILL.edits.txt"
@@ -19,7 +19,7 @@
     {
       "out": "shorts-studio/SKILL.md",
       "name": "shorts-studio",
-      "description": "Make a short upright narrated video of 15, 30 or 60 seconds (an explainer, a tip, a list or a story), or a series of up to five episodes, in Sunra Shorts Studio, written as scenes with a narration line each. Use when the user wants a narrated short kept as a Shorts Studio project.",
+      "description": "Make a short upright narrated video of 15, 30 or 60 seconds (an explainer, a tip, a list or a story), or a series of up to five episodes, in Sunra Shorts Studio, written as scenes with a narration line each. Use it only when the user has named Shorts Studio (in any language) in this conversation. When they ask for a short video, a picture, a clip or a voice line without naming Shorts Studio, do not use this skill; make it with create_image, create_video or create_audio.",
       "source": "apps/backend/src/lib/mcp/commands/shorts/instructions.md",
       "words": "studio:shorts",
       "edits": "shorts-studio/SKILL.edits.txt"

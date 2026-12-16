@@ -35,3 +35,12 @@ An episode of eight parts is eight confirms.
 ~~~ with
 An episode of eight parts is eight confirms. The `confirm_execution` description says one confirm covers a whole batch: that is about one `create_image`, `create_video` or `create_audio` request. Here every `plan_id` needs its own confirm.
 ~~~ end
+
+No slash commands here (SUNRA-5254, 2026-12-16): the source lets the full entry's slash command
+(/shorts) start this command too. ChatGPT has no slash commands, so here only naming the Studio counts.
+
+~~~ replace: named-only
+Use it only when the user has named Shorts Studio (in any language) in this conversation or started this command themselves (/shorts).
+~~~ with
+Use it only when the user has named Shorts Studio (in any language) in this conversation.
+~~~ end

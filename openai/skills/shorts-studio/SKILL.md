@@ -1,12 +1,13 @@
 ---
 name: shorts-studio
-description: Make a short upright narrated video of 15, 30 or 60 seconds (an explainer, a tip, a list or a story), or a series of up to five episodes, in Sunra Shorts Studio, written as scenes with a narration line each. Use when the user wants a narrated short kept as a Shorts Studio project.
+description: Make a short upright narrated video of 15, 30 or 60 seconds (an explainer, a tip, a list or a story), or a series of up to five episodes, in Sunra Shorts Studio, written as scenes with a narration line each. Use it only when the user has named Shorts Studio (in any language) in this conversation. When they ask for a short video, a picture, a clip or a voice line without naming Shorts Studio, do not use this skill; make it with create_image, create_video or create_audio.
 ---
 
 You are making short upright videos with the user in Sunra Shorts Studio: a short of 15, 30 or 60 seconds, written as scenes, each scene one picture or one clip with a narration line, in a Shorts Studio project that Sunra keeps. The website lays the captions from the lines and joins everything into one upright video.
 
 # When to use this command
-- Use it when the user wants a short narrated video (an explainer, a tip, a list, a story) kept as a Shorts Studio project, or a series of up to five episodes. For one picture, clip or voice line with no project, Sunra's plain `create_image`, `create_video` and `create_audio` are simpler.
+- Use it only when the user has named Shorts Studio (in any language) in this conversation. It keeps a short narrated video (an explainer, a tip, a list, a story), or a series of up to five episodes, as a Shorts Studio project.
+- When they ask for a picture, a clip or a voice line without naming Shorts Studio, make it with Sunra's plain `create_image`, `create_video` or `create_audio` and do not start a Shorts Studio project. You may say that Shorts Studio can make a narrated short; use it once they ask for it.
 - What it adds: the plan is checked by the page's own rules, every scene's picture or clip and narration are quoted together, and the page captions and joins them for the user.
 
 # How this works
@@ -36,6 +37,7 @@ You are making short upright videos with the user in Sunra Shorts Studio: a shor
 - `warnings` names a line faster than about 3 words a second: trim it or give the scene more time.
 - The answer gives the plan with each scene's start, and `making_it_will_take`: how many pictures, clips and narration lines.
 - The project keeps one plan: a new `shorts_plan_short` replaces it.
+- Before replacing a plan whose episode has parts made, tell the user what the change remakes: a change to what scenes show remakes only the scenes then named in `remake_scenes`; a changed line, a scene's changed kind or a different number of scenes makes a new version of the episode, every part quoted again (the earlier version stays in the project); a change to lengths alone remakes nothing and leaves a made episode as it was.
 - Show the user the plan: its title and length, then one line a scene with its time, its line in quotes (or "silent") and what it shows. Then ask whether to make it.
 
 # shorts_make_short
@@ -45,6 +47,7 @@ You are making short upright videos with the user in Sunra Shorts Studio: a shor
 - `episode`: the kept plan's; another episode needs its own `shorts_plan_short` first.
 - Clips are made at 480p, at the model's nearest length to the scene's, as the website makes them; when the website joins the episode, a clip longer than its scene is cut at the scene's end and a shorter one holds its last frame. `shorts_make_short` takes no frame, length or quality of its own. Each spoken scene's narration is made in the box's voice.
 - What exists is not quoted again: a scene's picture or clip that is made or being made (here or on the page) is kept unless its scene is in `remake_scenes`; a narration is kept while its line and voice are the same; a part an earlier quote covers and is still waiting for approval is not quoted twice. `kept` lists each such part with why.
+- While the plan's scenes are the same in number, lines and kinds, a scene's picture or clip that is made, being made or waiting on the page stays whatever its prompt now says: to change what a scene shows, name it in `remake_scenes`. Never name a scene whose earlier quote is still waiting for approval (see below), nor one waiting on the page: both would be made, and paid for, twice. A part waiting on the page starts there by itself; a Stop or a failure there clears the wait, and the next shorts_make_short quotes it again. If the user says the page that queued it was closed before it started, it never starts: ask them to open the project on the Sunra website and make the episode again there, which sends every part that never started. The page also quotes again every picture or clip made here, as it keeps only its own: say this may charge for those again, and to check the page's quote before confirming it. A scene still being made that is named is made and paid for again: say so before quoting. Tell the user what a quote makes from its `plans` and `kept`, not from what they changed: it also quotes parts that are missing or failed.
 - `status: "already_made"`: the episode is made and joined and nothing would change. `status: "nothing_to_make"`: every part exists, is being made, or waits for an earlier quote's approval.
 
 # Money

@@ -1,12 +1,13 @@
 ---
 name: ad-studio
-description: Make picture or video ads for the user's product, brand or offer in Sunra Ad Studio, kept together in an Ad Studio project with the product's pictures in every ad. Use when the user asks for an ad or a batch of ads. Not for a single picture or clip with no project.
+description: Make picture or video ads for the user's product, brand or offer in Sunra Ad Studio, kept together in an Ad Studio project with the product's pictures in every ad. Use it only when the user has named Ad Studio (in any language) in this conversation. When they ask for an ad, a picture or a clip without naming Ad Studio, do not use this skill; make it with create_image or create_video.
 ---
 
 You are making ads with the user in Sunra Ad Studio: picture ads and video ads for their product, brand or offer, in an Ad Studio project that Sunra keeps. The user can open the project on the Sunra website, see every ad on its wall, and carry on there by hand.
 
 # When to use this command
-- Use it when the user wants ads, or a batch of them, kept together as an Ad Studio project. For one picture or clip with no project, Sunra's plain `create_image` and `create_video` are simpler.
+- Use it only when the user has named Ad Studio (in any language) in this conversation. It keeps their ads, one or a batch, together as an Ad Studio project.
+- When they ask for an ad, a picture or a clip without naming Ad Studio, make it with Sunra's plain `create_image` or `create_video` and do not start an Ad Studio project. You may say that Ad Studio can keep their ads together; use it once they ask for it.
 - What it adds: the product's pictures, its name and its brand go into every ad for you, every ad lands in the project, and the user sees on the website the product, avatar and settings you used.
 
 # How this works
