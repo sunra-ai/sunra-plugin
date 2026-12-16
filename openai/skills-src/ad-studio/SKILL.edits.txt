@@ -45,3 +45,12 @@ ChatGPT cannot, and a file the user attaches in ChatGPT does not reach Sunra's t
 ~~~ with
 (a file on the user's computer: upload it with `get_upload_url` first where you can send the file's bytes; where you cannot, ask the user for an https link to it)
 ~~~ end
+
+No slash commands here (SUNRA-5254, 2026-12-16): the source lets the full entry's slash command
+(/ad) start this command too. ChatGPT has no slash commands, so here only naming the Studio counts.
+
+~~~ replace: named-only
+Use it only when the user has named Ad Studio (in any language) in this conversation or started this command themselves (/ad).
+~~~ with
+Use it only when the user has named Ad Studio (in any language) in this conversation.
+~~~ end

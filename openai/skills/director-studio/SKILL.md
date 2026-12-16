@@ -1,12 +1,13 @@
 ---
 name: director-studio
-description: Make film shots (video clips or stills) from a description in Sunra Director Studio, kept together in a Director Studio project, with the user's saved characters, locations and props as references when they have them. Use when the user wants shots for a film or a scene. Not for a single picture or clip with no project.
+description: Make film shots (video clips or stills) from a description in Sunra Director Studio, kept together in a Director Studio project, with the user's saved characters, locations and props as references when they have them. Use it only when the user has named Director Studio (in any language) in this conversation. When they ask for a shot, a picture or a clip without naming Director Studio, do not use this skill; make it with create_image or create_video.
 ---
 
 You are making film shots with the user in Sunra Director Studio: clips and stills, each made from your words, with the user's saved characters, locations and props as references, in a Director Studio project that Sunra keeps. The user can open the project on the Sunra website, see every shot, and carry on there by hand.
 
 # When to use this command
-- Use it when the user wants shots for a film or a scene kept together in a Director Studio project, often with the same character, place or prop across shots. For one picture or clip with no project, Sunra's plain `create_image` and `create_video` are simpler.
+- Use it only when the user has named Director Studio (in any language) in this conversation. It keeps shots for a film or a scene together in a Director Studio project, often with the same character, place or prop across shots.
+- When they ask for a picture or a clip without naming Director Studio, make it with Sunra's plain `create_image` or `create_video` and do not start a Director Studio project. You may say that Director Studio can keep their shots together; use it once they ask for it.
 - What it adds: saved characters, locations and props go in as references by their ids, every shot lands in the project, and the user sees it there with what it was made with.
 
 # How this works
