@@ -14,15 +14,19 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Sunra",
-    "shortDescription": "AI images, video, audio and 3D",
-    "longDescription": "Create images, videos, speech, music and 3D models from a conversation. Describe what you want, share links to reference images or videos if you have them, and Sunra returns the finished files as links. Sunra brings many AI models into one place.\n\nEvery generation is saved to a project in your Sunra account, so you can open it on the web later.\n\nSign in with your Sunra account the first time you use it; no API key is needed. Generations use the credits in your Sunra account. Video can take a few minutes to finish.",
+    "shortDescription": "Create images, video and audio",
+    "longDescription": "Create images, videos, audio and 3D. Choose from many AI models, including Nano Banana, GPT Image, FLUX, Seedream, Kling, Veo, Seedance, ElevenLabs, Suno and Meshy, or let ChatGPT pick one.\n\nMake ads in Ad Studio, film shots in Director Studio, narrated short videos in Shorts Studio, and short dramas from your script in Drama Studio. Each paid step shows its credit cost first.\n\nFinished files come back as links and are saved to a project in your Sunra account. Open it on the web to keep working, and to put Shorts and Drama episodes together into one video.\n\nSign in with your Sunra account; no API key is needed. Generations use your Sunra credits, and video can take a few minutes.",
     "developerName": "Sunra",
     "category": "Creativity",
     "capabilities": [
       "Generate images",
       "Generate and edit videos",
-      "Generate speech and music",
+      "Generate audio",
       "Generate 3D models",
+      "Make picture and video ads (Ad Studio)",
+      "Make film shots (Director Studio)",
+      "Make narrated short videos (Shorts Studio)",
+      "Turn a script into a short drama (Drama Studio)",
       "Estimate credit cost",
       "Check credit balance"
     ],
@@ -99,7 +103,7 @@
         "commerce_description": "Sunra does not sell anything inside ChatGPT. Generations spend credits the user already has in their Sunra account; credits and plans are managed on sunra.ai."
       },
       "publication": {
-        "release_notes": "Adds Sunra's Studios: make picture and video ads in Ad Studio, film shots in Director Studio, narrated shorts in Shorts Studio, and short drama series from your script in Drama Studio, each kept as a project in your Sunra account. In the Studios, every paid step shows its credit cost first and spends nothing until you approve it."
+        "release_notes": "Adds Sunra's Studios: make picture and video ads in Ad Studio, film shots in Director Studio, narrated short videos in Shorts Studio, and short drama series from your script in Drama Studio, each kept as a project in your Sunra account. Every paid step in a Studio shows its credit cost first and spends nothing until you approve it. Also a new subtitle, description and icon."
       }
     }
   }
