@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "sunra": {
-      "serverUrl": "https://mcp.sunra.ai"
+      "url": "https://mcp.sunra.ai"
     }
   }
 }
