@@ -60,7 +60,12 @@ It checks the skills it packs against `origin/main`, what production runs, and s
 ## Support
 
 - Documentation: https://sunra.ai/mcp
+- Server Card: https://mcp.sunra.ai/.well-known/mcp/server-card.json
 - Email: support@sunra.ai
+
+## Official MCP Registry
+
+`server.json` contains the [Official MCP Registry](https://registry.modelcontextprotocol.io/) manifest for the hosted Streamable HTTP server at `https://mcp.sunra.ai` (OAuth 2.1, no local installation required).
 
 ## License
 
@@ -74,4 +79,4 @@ You may use the name "Sunra" to accurately describe this plugin or the Sunra ser
 
 ## Service terms
 
-This license covers the files in this repository only. Use of the Sunra service and API, and the content you generate with them, is governed by the [Sunra Terms of Service](https://sunra.ai/terms) and [Privacy Policy](https://sunra.ai/privacy).
+This license covers the files in this repository only. Use of the Sunra service and API, and the content you generate with them, is governed by the [Sunra Terms of Service](https://sunra.ai/terms-of-use) and [Privacy Policy](https://sunra.ai/privacy-policy).

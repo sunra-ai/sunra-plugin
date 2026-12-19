@@ -12,7 +12,7 @@
   "license": "MIT",
   "keywords": ["sunra", "image-generation", "video-generation", "audio", "3d", "mcp"],
   "icon": "./assets/icon.png",
-  "privacyPolicyUrl": "https://sunra.ai/privacy",
+  "privacyPolicyUrl": "https://sunra.ai/privacy-policy",
   "documentationUrl": "https://sunra.ai/mcp",
-  "termsOfServiceUrl": "https://sunra.ai/terms"
+  "termsOfServiceUrl": "https://sunra.ai/terms-of-use"
 }
