@@ -4,11 +4,39 @@ Generate images, video, audio and 3D models with [Sunra](https://sunra.ai) from 
 
 ## How it works
 
-The plugin only registers the Sunra MCP server with your agent. It contains no scripts, hooks or binaries, and nothing runs on your machine. When you ask your agent to make something, the agent sends your prompt, and any reference files you choose to provide, to `https://mcp.sunra.ai`.
+The Cursor plugin registers Sunra's hosted MCP server. It needs no local server, hooks or command-line installation. When you ask your agent to make something, the agent sends your prompt and any reference files you choose to provide to `https://mcp.sunra.ai`.
 
 The first time you use it, you sign in to Sunra in your browser and click Allow. No API key is needed, and this repository holds no credentials. Every app you allow is listed under Connected apps in your Sunra account, where you can disconnect it at any time.
 
-Generations use the same credits as the Sunra web app, from the same account.
+Connecting is free. Generations use the credits of the selected Sunra workspace, just like on the web. Check the workspace and estimated cost before approving a generation.
+
+## Connect to Cursor
+
+Choose one method. In Grok Build (formerly Cursor), open **Customize → MCPs** to check for an existing **sunra** connection before adding another one.
+
+- **Remote MCP** — On [Sunra for Cursor](https://sunra.ai/mcp/cursor), choose **Add to Cursor** and confirm the server address in the desktop app. This adds the MCP server directly.
+- **Plugin from GitHub** — If your editor allows [local plugins](https://docs.grok.com/build/agents-window/plugins#test-plugins-locally), clone [this repository](https://github.com/sunra-ai/sunra-plugin) into `~/.cursor/plugins/local/sunra`. Restart the editor or run **Developer: Reload Window**. The [Cursor manifest](./.cursor-plugin/plugin.json) and [MCP configuration](./mcp.json) are included in the repository.
+- **Manual setup** — If the link does not open, merge the `sunra` entry below into `mcpServers` in `~/.cursor/mcp.json` for all projects or `.cursor/mcp.json` for one project. Keep any other servers you already use.
+
+```json
+{
+  "mcpServers": {
+    "sunra": {
+      "type": "http",
+      "url": "https://mcp.sunra.ai"
+    }
+  }
+}
+```
+
+In MCP settings, find **sunra** and choose **Sign In**. Sign in to Sunra in the browser. If prompted, check the workspace and choose **Allow**. Once the server shows **Connected**, open an Agent chat.
+
+### Check the connection without spending credits
+
+1. Ask “Use Sunra MCP to check my credit balance.” Expect the balance for your connected workspace.
+2. Ask “Use Sunra MCP to estimate the cost of one square image. Tell me the model and estimated credits. Stop after the estimate.” Expect a quote without a generation job.
+
+To revoke access, disconnect Cursor in **Connected apps** in your Sunra account. You can also remove the plugin or server from Cursor's settings.
 
 ## Usage
 
@@ -18,6 +46,9 @@ After you install the plugin and sign in, ask your agent to make something with 
 - "Make a short video of ocean waves at sunset with Sunra."
 - "How many Sunra credits would a 10-second video cost?"
 - "Check my Sunra credit balance."
+- "Create a 16:9 hero image for this landing page. Show me the price first and wait for approval."
+- "Make a short sound effect for a successful upload."
+- "Create a low-poly treasure chest for a game and return a GLB download link."
 
 ## Install in Gemini CLI or Antigravity
 
